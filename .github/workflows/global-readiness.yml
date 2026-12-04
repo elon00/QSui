@@ -101,7 +101,7 @@ jobs:
       - name: Node Tests
         if: ${{ needs.detect-stacks.outputs.has_node == 'true' }}
         run: |
-          if [ -f "package-lock.json" ]; then npm ci; else npm install; fi
+          if [ -f "package-lock.json" ]; then npm ci || npm ci --legacy-peer-deps; else npm install --legacy-peer-deps; fi
           npm test
       - name: Foundry Forge Setup
         if: ${{ needs.detect-stacks.outputs.has_foundry == 'true' }}
