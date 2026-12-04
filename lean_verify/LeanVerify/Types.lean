@@ -1,12 +1,4 @@
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
-  deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
+def qsuiMaxHardCap : Nat := 1000000000000000
+def qsuiDecimals : Nat := 9
 end LeanVerify
